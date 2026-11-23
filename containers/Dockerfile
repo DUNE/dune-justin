@@ -153,6 +153,9 @@ COPY containers/start-justin-logstash       /usr/sbin/
 
 # For Logstash
 RUN mkdir -p /etc/logstash/justin/templates
-COPY containers/01-justin-mysql-events.template  /etc/logstash/justin/templates
+COPY containers/jvm.options                      /etc/logstash/jvm.options 
+COPY containers/01-justin-events.template        /etc/logstash/justin/templates
 COPY containers/justindb.query                   /var/lib/justin/logstash/justindb.query
-
+COPY containers/02-justin-jobs.template          /etc/logstash/justin/templates
+COPY containers/justindb_query_OpenSearch.py     /usr/sbin/
+COPY containers/pipelines.yml                    /etc/logstash 

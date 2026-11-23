@@ -1,0 +1,9 @@
+# This file is where you define your pipelines. You can define multiple.
+# For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+
+- pipeline.id: justin_events
+  path.config: "/etc/logstash/01-justin-events.conf"
+- pipeline.id: justin_jobs
+  path.config: "/etc/logstash/02-justin-jobs.conf"
+ 
