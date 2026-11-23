@@ -1,7 +1,8 @@
 # Dockerfile for justIN agents on AlmaLinux 9
 #
-# Copyright 2013-25
-# Raja Nandakumar for UKRI Science and Technology Facilities Council
+# Copyright 2013-26
+# Chris Brew, Jyoti Biswal and Raja Nandakumar for UKRI 
+#  Science and Technology Facilities Council
 # Andrew McNab for the University of Manchester
 # 
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -113,9 +114,7 @@ RUN mkdir -p /var/lib/justin
 COPY agents/justin-wrapper-job /var/lib/justin/
 
 RUN mkdir /usr/lib/python3.9/site-packages/justin
-COPY modules/__init__.py       /usr/lib/python3.9/site-packages/justin/
-COPY modules/justin_version.py /usr/lib/python3.9/site-packages/justin/
-COPY modules/events_list.py    /usr/lib/python3.9/site-packages/justin/
+COPY modules/       /usr/lib/python3.9/site-packages/justin/
 
 RUN mkdir -p /var/www/wsgi/ /var/www/html/docs/
 RUN mkdir -p /var/run/justin/last-updates/ 
