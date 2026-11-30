@@ -27,7 +27,7 @@ output {
    opensearch {
         hosts => ["{{ justin_opensearch_url }}"]
         action => "index"
-        index => "{{ justin_opensearch_index }}"
+	index => "{{ justin_opensearch_events }}"
         user => "{{ justin_opensearch_user }}"
         password => "{{ justin_opensearch_password }}"
    }

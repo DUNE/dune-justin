@@ -1,0 +1,30 @@
+input {
+  file {
+    ## Old path 		
+    #path => "/tmp/logstash_test_input"
+    ## New path 
+    path => "/var/log/justin/justin_job_status.log" 
+    codec => json {
+    }
+  }
+}
+filter {
+  mutate {
+    remove_field => ["log", "event", "host", "@version"]
+    add_field => { "instance" => "{{ justin_instance }}" }
+  }
+}
+output { 
+  # Local output for cross-checking/debugging (plugin# 1)  
+  file {
+    path => "/tmp/logstash_test_output"
+  }
+ # Output for OpenSearch (plugin# 2)
+ opensearch {
+    hosts => ["{{ justin_opensearch_url }}"]
+    action => "index"
+    index => "{{ justin_opensearch_jobs }}"
+    user => "{{ justin_opensearch_user }}"
+    password => "{{ justin_opensearch_password }}"
+  }
+}

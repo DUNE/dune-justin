@@ -80,7 +80,10 @@ metacatServerInputsURL  = None
 metacatServerOutputsURL = None
 
 opensearchURL      = None
-opensearchIndex    = None
+##opensearchIndex    = None
+# Two new indices
+opensearchEvents    = None
+opensearchJobs      = None
 opensearchUsername = None
 opensearchPassword = None
 
@@ -221,8 +224,9 @@ def readConf():
          jobscriptImagePrefix, jobscriptImageSuffix, jobscriptImageVersion, \
          wrapperJobImage, overloadRucioMilliseconds, \
          awtWorkflowID, bannerMessage, rcdsServers, keepWrapperFiles, \
-         extraEntries, parallelJobLogs, debugUsername, \
-         opensearchURL, opensearchIndex, opensearchUsername, opensearchPassword
+<<<<<<< HEAD
+=======
+>>>>>>> newrepo/main
 
   parser = configparser.RawConfigParser()
 
@@ -451,9 +455,14 @@ def readConf():
     opensearchURL = 'https://opensearch-cluster.monitoring.edi.scotgrid.ac.uk:443'
 
   try:
-    opensearchIndex = parser.get('opensearch', 'opensearch_index').strip()
+    opensearchEvents = parser.get('opensearch', 'opensearch_events_index').strip()
   except:
-    opensearchIndex = 'justin_events'
+    opensearchEvents = 'justin_events-%{+YYYY.MM.dd}'  
+
+  try:
+    opensearchJobs = parser.get('opensearch', 'opensearch_jobs_index').strip()
+  except:
+    opensearchJobs = 'justin_jobs-%{+YYYY.MM.dd}'  
 
 def logLine(text):
   sys.stdout.write(time.strftime('%b %d %H:%M:%S [') + str(os.getpid())

@@ -11,21 +11,25 @@ def logLine(text):
 
 justin.readConf()
 
-if justin.opensearchURL and justin.opensearchIndex and justin.opensearchUsername and justin.opensearchPassword:
-
+if justin.opensearchURL and justin.opensearchEvents and justin.opensearchJobs and justin.opensearchUsername and justin.opensearchPassword:
   # Set up Jinja Template Dir
   environment = Environment(loader=FileSystemLoader("/etc/logstash/justin/templates/"))
 
   # TODO: This should probably go in a try block
   # Get the template
-  template = environment.get_template( "01-justin-mysql-events.template" )
+  ##template = environment.get_template( "01-justin-events.template" )
+  ##template = environment.get_template( "02-justin-jobs.template" )
+  # The templates are now arguments, see containers/start-justin-logstash 
+  template = environment.get_template(sys.argv[1])
   content = template.render(
     justin_instance            = justin.instance,
     justin_db_host             = justin.mysqlHostname,
     justin_db_user             = justin.mysqlUsername,
     justin_db_password         = justin.mysqlPassword,
     justin_opensearch_url      = justin.opensearchURL,
-    justin_opensearch_index    = justin.opensearchIndex,
+    # New indices
+    justin_opensearch_events    = justin.opensearchEvents,
+    justin_opensearch_jobs      = justin.opensearchJobs,
     justin_opensearch_user     = justin.opensearchUsername,
     justin_opensearch_password = justin.opensearchPassword,
   )
