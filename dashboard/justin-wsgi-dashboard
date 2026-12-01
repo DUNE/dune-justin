@@ -898,6 +898,28 @@ your user name.
 </form></p>''' % (environ['SERVER_NAME'], justin.cilogonScopes,
                   'Authorize' if authorize else 'Login')
 
+  output += ' <form style="text-align: center" method="GET" ' \
+            'action="https://cilogon.org/authorize">\n'
+  output += ('<input type="hidden" name="client_id" value="%s">\n'
+             % justin.cilogonClientID)
+  output += '<input type="hidden" name="state" value="%s">\n' % justinSession
+  output += '<input type="hidden" name="response_type" value="code">\n'
+
+  # This is temporary fix
+  output += '''
+<input type="hidden" name="redirect_uri" 
+ value="https://%s/login/cilogon/login">
+<input type="hidden" name="scope" value="%s">
+<button type="submit" 
+ style="background: #E1703D; border-radius: 5px; padding: 5px; color: white; font-weight: bold; font-size: 1em; border: 0; cursor: pointer">%s</button>
+</form></p>''' % (environ['SERVER_NAME'], 
+                  'openid profile org.cilogon.userinfo '
+                    'wlcg.capabilityset:/duneana wlcg.groups:/dune '
+                    'wlcg.groups:/dune/production',
+                  'Authorize without groups' if authorize 
+                   else 'Login without groups')
+  # End of temporary fix
+
   output += '</td>'
 
   output += '<td style="border: 0"><img src="/fermilab-login.png" width="300"></td>'
