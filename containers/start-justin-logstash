@@ -3,12 +3,34 @@
 mkdir -p /var/run/justin/logstash
 chown logstash:logstash /var/run/justin/logstash
 
-/usr/sbin/justin-write-logstash-config > /etc/logstash/conf.d/01-justin-mysql-events.conf
+## Template #1
+## For the first template: 01-justin-events.template
+/usr/sbin/justin-write-logstash-config 01-justin-events.template > /etc/logstash/01-justin-events.conf
 if [ $? -ne 0 ]; then
-  echo "Failed to write LogStash configuration. Exiting."
+  echo "Failed to write LogStash configuration for template1. Exiting."
   exit 1
 fi
-# Start LogStash
 
+## Template #2
+## Cron setup (first)
+# Start crond (to run the jobs query every 15 minutes): see start-justin-shell for reference 
+/usr/sbin/crond
+# Each * below from left to right corresponds to minute, hour, day, month and day of week
+chmod +x /usr/sbin/justindb_query_OpenSearch.py
+cat << EOF > /etc/cron.d/justin_jobs_query.cron
+*/15 * * * * root /usr/bin/python3 /usr/sbin/justindb_query_OpenSearch.py >> /var/log/justin/justin_job_status.log 
+EOF
+echo "Setup complete. Cron job scheduled."
+## For the second template: 02-justin-jobs.template
+/usr/sbin/justin-write-logstash-config 02-justin-jobs.template > /etc/logstash/02-justin-jobs.conf
+if [ $? -ne 0 ]; then
+  echo "Failed to write LogStash configuration for template2. Exiting."
+  exit 1
+fi
+
+# Start LogStash
+echo "Starting logstash"
 sudo -u logstash /usr/share/logstash/bin/logstash "--path.settings" "/etc/logstash"
-sleep 3000
+#sleep 3000
+##sleep 15 # Wait for Logstash to boot up; Give Logstash a few seconds to initialize before proceeding  
+
