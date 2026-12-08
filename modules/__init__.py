@@ -224,9 +224,6 @@ def readConf():
          jobscriptImagePrefix, jobscriptImageSuffix, jobscriptImageVersion, \
          wrapperJobImage, overloadRucioMilliseconds, \
          awtWorkflowID, bannerMessage, rcdsServers, keepWrapperFiles, \
-<<<<<<< HEAD
-=======
->>>>>>> newrepo/main
 
   parser = configparser.RawConfigParser()
 
