@@ -20,6 +20,7 @@
 - samweb API support and justin-allocated-files jobscript command removed
 - FILE_ALLOCATED_RESET and FILE_SET_TO_FAILED events are now generated when
   jobscripts do not process files or return errors
+- OpenSearch logging of events via logstash
 
 ## 01.07.00
 - Replace --gpu with --gpus and add HTCondor-style min GPUs MiB etc options
