@@ -80,8 +80,6 @@ metacatServerInputsURL  = None
 metacatServerOutputsURL = None
 
 opensearchURL      = None
-##opensearchIndex    = None
-# Two new indices
 opensearchEvents    = None
 opensearchJobs      = None
 opensearchUsername = None
@@ -224,6 +222,8 @@ def readConf():
          jobscriptImagePrefix, jobscriptImageSuffix, jobscriptImageVersion, \
          wrapperJobImage, overloadRucioMilliseconds, \
          awtWorkflowID, bannerMessage, rcdsServers, keepWrapperFiles, \
+         extraEntries, parallelJobLogs, debugUsername, \
+         opensearchURL, opensearchUsername, opensearchPassword
 
   parser = configparser.RawConfigParser()
 
