@@ -40,7 +40,7 @@ in the Dashboard.
 |312|JOB_ABORT_RECORDING_RESULT|Job aborted when recording results|
 |313|JOB_ABORT_CREATING_LOGS_TGZ|Job aborted when creating logs.tgz|
 |314|JOB_FINISHING|Job enters finishing state|
-|315|JOB_ABORT_METACAT_LOGS_REGISTRATION|NOT USED|
+|315|JOB_ABORT_RUCIO_CLIENT|Failed to initialise Rucio client|
 |316|JOB_ABORT_UPLOAD_LOGS|Abort while uploading logs to FNAL dCache|
 |317|JOB_ABORT_WEBDAV_UPLOAD|Job aborted during WebDAV upload|
 |318|JOB_ABORT_CREATING_METADATA|Job aborted creating metadata json|
@@ -63,6 +63,9 @@ in the Dashboard.
 |407|FILE_PROCESSED|Input file processed by jobscript|
 |408|FILE_UPLOAD_ATTEMPT_FAILED|Output file upload attempt failed|
 |409|FILE_UPLOAD_FAILED|Output file upload failed after all attempts|
+|410|FILE_JOB_INPUT_FINISHING|Job processing input file finishing|
+|411|FILE_JOB_INPUT_FINISHED|Job processing input file finished|
+|412|FILE_JOB_REGISTRATION_TRIES_FAILED|Job output registration tries failed|
 |501|AWT_READ_OK|AWT read test succeeds|
 |502|AWT_READ_FAIL|AWT read test fails|
 |503|AWT_WRITE_OK|AWT write test succeeds|

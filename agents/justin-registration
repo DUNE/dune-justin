@@ -142,6 +142,7 @@ def findFinishingJobs():
              'AND files.creator_stage_id=stages_outputs.stage_id '
              'AND files.creator_pattern_id=stages_outputs.pattern_id '
              'WHERE job_state="finishing" AND files.file_id IS NOT NULL '
+             'AND jobs.registration_tries_left > 0 '
              'AND replicas.replica_id IS NOT NULL AND workflow_state="running" '
              'ORDER BY scopes.quota_id,jobs.workflow_id,jobs.stage_id,'
              'justin_job_id,file_id '
@@ -156,6 +157,7 @@ def findFinishingJobs():
   # registrations are all or none so we can fail whole jobs to force retries
 
   jobsList           = []
+  justinJobIDs       = []
   jobDict            = {}
   numFiles           = 0
   currentJustinJobId = 0
@@ -174,10 +176,12 @@ def findFinishingJobs():
       break
   
     if jobFileRow['justin_job_id'] != currentJustinJobId:
-      # Starting a new job, so saved previous job dict ...
+      # Starting a new job, so saved previous job dict
+      # That way only complete jobs (we got all their outputs) are saved
       if jobDict:
         jobsList.append(jobDict)
         numFiles += len(jobDict['files_list'])
+        justinJobIDs.append(str(jobFileRow['justin_job_id']))
 
       # ... and create new job dict
       jobDict = { 'justin_job_id' : jobFileRow['justin_job_id'], 
@@ -216,12 +220,27 @@ def findFinishingJobs():
       numFiles += len(jobDict['files_list'])
       break
 
-  justin.logLine('Found %d output files to register' % numFiles)
+  justin.logLine('Found %d output files to register in %d jobs' % 
+                 (numFiles, len(justinJobIDs))
 
 # NEED TO HANDLE SITUATION WHERE JOB CREATES A LOT OF OUTPUTS AND FALLS
 # BELOW THE MIN AND MAX LIMITS IN ONE GO
   if numFiles < minFilesPerBulk:
     justin.logLine('Not enough jobs/files to process (%d)' % numFiles)
+    return
+
+  # Record that these jobs are having registration tries and do a commit
+  # since some of the failure modes later on have rollbacks
+  try:
+    justin.insertUpdate('UPDATE jobs SET '
+       'registration_tries_left=registration_tries_left-1 '
+       'WHERE registration_tries_left > 0 '
+       'AND justin_job_id IN (%s)' % ','.join(justinJobIDs)
+    
+    justin.conn.commit()
+  except Exception as e:
+    justin.logLine('Failed to update registration_tries_left (%s) - skipping'
+                   % str(e))
     return
 
   # Individual dictionaries with values needed for MetaCat add_child_dataset() 
@@ -497,7 +516,6 @@ def findFinishingJobs():
                                        'name':      fileDict['file_name'] })  
 
       # Update all the input files of this job to finished
-# THIS SHOULD GO THROUGH INPUT FILES ONE BY ONE TO GENERATE PER-FILE EVENTS
       justin.insertUpdate('UPDATE files SET file_state="finished" '
                         'WHERE justin_job_id=%d' % jobDict['justin_job_id'])
 
@@ -527,6 +545,8 @@ def findFinishingJobs():
                      'rolling back in justIN but not MetaCat and Rucio,'
                      'error: %s'
                      % (jobDict['jobsub_id'], str(e))) 
+
+      # We do commits at job level so this only impacts the current job
       justin.conn.rollback()
       return
 
@@ -546,6 +566,8 @@ def findFinishingJobs():
       justin.logLine('Failed to update output file metadata to confirmed '
                      'for %s with error: %s'
                      % (jobDict['jobsub_id'], str(e)))
+
+      # We do commits at job level so this only impacts the current job
       justin.conn.rollback()
       return
                         

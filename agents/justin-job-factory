@@ -370,6 +370,7 @@ queue %d
     try:
       justinJobID = justin.insertUpdate('INSERT INTO jobs '
                       'SET logs_tries_left=10,'
+                      'registration_tries_left=10,'
                       'logs_url="%s",'
                       'factory_name="%s",'
                       'workflow_id=%d,'

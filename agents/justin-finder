@@ -1242,6 +1242,69 @@ def findStalledAbortedJobs():
   # Everything went ok so commit
   justin.conn.commit()
 
+def findFailedFinishingJobs():
+  # Find jobs in the Finishing state which have run out of registration
+  # tries and so their input files need resetting
+
+  justin.logLine('Start of finding failed finishing jobs')
+
+  try:
+    query = ('SELECT workflow_id,stage_id,justin_job_id,jobsub_id,site_id,'
+             'entry_id,job_state '
+             'FROM jobs '
+             'WHERE job_state="finishing" '
+             'AND registration_tries_left=0 '
+             'ORDER BY justin_job_id')
+
+    justin.cur.execute(query)
+
+    jobRows = justin.cur.fetchall()
+  except Exception as e:
+    justin.logLine('Failed to get list of failed finishing jobs: ' + str(e))
+    return
+    
+  if not jobRows:
+    justin.logLine('No failed finishing jobs to process')
+    return
+
+  for jobRow in jobRows:
+
+    try:
+        query = ('UPDATE jobs SET job_state="finished",finished_time=NOW(),'
+                 'allocated_files=0 '
+                 'WHERE justin_job_id=%d' % jobRow['justin_job_id'])
+    
+        justin.cur.execute(query)
+    except Exception as e: 
+        justin.logLine('Failed to set job %s to finished: %s' 
+              % (jobRow['jobsub_id'], str(e)))
+        continue
+
+    justin.logLine('Job %s set to finished after registrations failed' %
+                   jobRow['jobsub_id'])
+    
+    justin.logEvent(eventTypeID = 
+                      justin.event_JOB_REGISTRATION_TRIES_FAILED,
+                    workflowID = jobRow['workflow_id'],
+                    stageID = jobRow['stage_id'],
+                    justinJobID = jobRow['justin_job_id'],
+                    siteID = jobRow['site_id'],
+                    entryID = jobRow['entry_id'])
+
+    # However we got here, reset the job's files
+    resetFilesForJob(justinJobID = jobRow['justin_job_id'],
+                     jobsubID    = jobRow['jobsub_id'],
+                     workflowID  = jobRow['workflow_id'],
+                     stageID     = jobRow['stage_id'],
+                     siteID      = jobRow['site_id'],
+                     entryID     = jobRow['entry_id'])
+
+# ARE THERE OTHER THINGS WE SHOULD BE RESETTING? THE OUTPUT FILES?
+# EVENTS FOR THE OUTPUT FILES MAYBE?
+
+  # Everything went ok so commit
+  justin.conn.commit()
+
 def oidcRefreshRequest(refreshToken):
   # Send an OIDC workflow to CILogon to refresh tokens for a user
 
@@ -1574,6 +1637,7 @@ def oneCycle():
   findWorkflowsToFinish()
   finishWorkflows()
   findStalledAbortedJobs()
+  findFailedFinishingJobs()
   manageCaches()
 
   # Is it time to update CILogon Jwks

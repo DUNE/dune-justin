@@ -90,6 +90,7 @@ CREATE TABLE IF NOT EXISTS `jobs` (
   `jobscript_real_seconds` mediumint unsigned NOT NULL DEFAULT 0,
   `jobscript_cpu_seconds` mediumint unsigned NOT NULL DEFAULT 0,
   `jobscript_max_rss_bytes` bigint unsigned NOT NULL DEFAULT 0,
+  `registration_tries_left` tinyint(1) unsigned NOT NULL DEFAULT 0,
   `logs_url` varchar(255) NOT NULL DEFAULT '',
   `logs_tries_left` tinyint(1) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`justin_job_id`),
@@ -101,7 +102,10 @@ CREATE TABLE IF NOT EXISTS `jobs` (
   INDEX `workflow_stage_allocation` (`workflow_id`,`stage_id`,`job_state`),
   INDEX `allocated_files` (`allocated_files`,`job_state`),
   INDEX `heartbeat_time` (`job_state`,`heartbeat_time`),
-  INDEX `state_finished_tries` (`job_state`,`finished_time`,`logs_tries_left`)
+  INDEX `state_finished_tries` (`job_state`,`finished_time`,`logs_tries_left`),
+  INDEX `for_registration_agent` (`job_state`,`registration_tries_left`,
+                    `workflow_id`,`stage_id`,`justin_job_id`)
+  
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE IF NOT EXISTS `jobs_logs` (
