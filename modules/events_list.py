@@ -163,6 +163,9 @@ eventsList = [
 ('JOB_ABORT_RUCIO_SILENT_FAILURE',
  328,
  'Job aborted due to silent Rucio upload failure'),
+('JOB_REGISTRATION_TRIES_FAILED', 
+ 329,
+ 'Job output registration tries failed'),
 
 # File-level events during running
 ('FILE_ALLOCATED', 
@@ -198,9 +201,6 @@ eventsList = [
 ('FILE_JOB_INPUT_FINISHED', 
  411,
  'Job processing input file finished'),
-('FILE_JOB_REGISTRATION_TRIES_FAILED', 
- 412,
- 'Job output registration tries failed'),
 
 # AWT events 
 ('AWT_READ_OK', 

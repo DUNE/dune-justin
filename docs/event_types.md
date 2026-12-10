@@ -54,6 +54,7 @@ in the Dashboard.
 |326|JOB_HTCONDOR_LOGS_CACHED|Logs from HTCondor cached for this job|
 |327|JOB_REMOVED_FROM_HTCONDOR|Job removed from HTCondor spool|
 |328|JOB_ABORT_RUCIO_SILENT_FAILURE|Job aborted due to silent Rucio upload failure|
+|329|JOB_REGISTRATION_TRIES_FAILED|Job output registration tries failed|
 |401|FILE_ALLOCATED|File allocated to job|
 |402|FILE_ALLOCATED_RESET|File set back to unallocated from allocated|
 |403|FILE_SET_TO_FAILED|Too many attempts to process file: failed|
@@ -65,7 +66,6 @@ in the Dashboard.
 |409|FILE_UPLOAD_FAILED|Output file upload failed after all attempts|
 |410|FILE_JOB_INPUT_FINISHING|Job processing input file finishing|
 |411|FILE_JOB_INPUT_FINISHED|Job processing input file finished|
-|412|FILE_JOB_REGISTRATION_TRIES_FAILED|Job output registration tries failed|
 |501|AWT_READ_OK|AWT read test succeeds|
 |502|AWT_READ_FAIL|AWT read test fails|
 |503|AWT_WRITE_OK|AWT write test succeeds|
