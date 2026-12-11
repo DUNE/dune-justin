@@ -223,7 +223,8 @@ def readConf():
          wrapperJobImage, overloadRucioMilliseconds, \
          awtWorkflowID, bannerMessage, rcdsServers, keepWrapperFiles, \
          extraEntries, parallelJobLogs, debugUsername, \
-         opensearchURL, opensearchUsername, opensearchPassword
+         opensearchURL, opensearchUsername, opensearchPassword, \
+         opensearchJobs, opensearchEvents
 
   parser = configparser.RawConfigParser()
 
