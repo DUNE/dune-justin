@@ -916,12 +916,13 @@ def updateStorages():
           bestLanWritePort     = protocolDict['port']
           bestLanWriteImpl     = protocolDict['impl']
           bestLanWritePrefix   = protocolDict['prefix']
+
       try: 
         priority = protocolDict['domains']['wan']['write']
       except:
         pass
       else:
-        if (priority > 0) and \
+        if priority and \
            (bestWanWritePriority is None or 
             priority < bestWanWritePriority or           
             (priority == bestWanWritePriority and scheme < bestWanWriteScheme)):
