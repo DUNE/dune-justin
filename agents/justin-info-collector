@@ -892,6 +892,7 @@ def updateStorages():
       protocols = []
 
     for protocolDict in protocols:
+      logLine('  Protocol: ' + str(protocolDict))
       try:
         scheme = protocolDict['scheme']
       except:
@@ -905,7 +906,7 @@ def updateStorages():
       except:
         pass
       else:
-        if (priority > 0) and \
+        if priority and \
            (bestLanWritePriority is None or 
             priority < bestLanWritePriority or
             (priority == bestLanWritePriority and scheme < bestLanWriteScheme)):
