@@ -974,7 +974,12 @@ for (fileName, fileMetadata, intPatternID, pattern) in outputFiles:
                          'pfn'        : destination + '/' + fileName,
                          'seconds'    : uploadEndTime - uploadStartTime } )
 
-  elif resultsResponseDict['output_rses']:
+  elif not resultsResponseDict['output_rses']:
+    # We need to upload to an RSE but no valid ones available
+    logLine('Rucio upload requested but no suitable RSEs provided!') 
+    jobAborted(330, 'webdav_upload', '')
+    
+  else:
     # Uploading file to Rucio managed storage, trying first rsesToTry RSEs
 
     # Make triesPerRSE copies of each RSE name in the list to get more tries
@@ -1044,7 +1049,7 @@ for (fileName, fileMetadata, intPatternID, pattern) in outputFiles:
 
     if ret:
       logLine('Failed to upload %s:%s' % (jobscriptDict['scope'], fileName))
-                                                                                          
+  
 # Confirm what happened including failures
 logLine('confirm results: ' + str(confirmResultsDict))
 confirmDict = sendJsonURL(

@@ -166,6 +166,9 @@ eventsList = [
 ('JOB_REGISTRATION_TRIES_FAILED', 
  329,
  'Job output registration tries failed'),
+('JOB_ABORT_NO_OUTPUT_STORAGES', 
+ 330,
+ 'No Rucio storages available for output file'),
 
 # File-level events during running
 ('FILE_ALLOCATED', 
