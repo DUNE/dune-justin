@@ -70,7 +70,7 @@ RUN yum install -y ca_policy_igtf-classic
 # Install the logstash repo and logstash
 COPY containers/logstash.repo /etc/yum.repos.d/logstash.repo
 RUN yum install -y sudo logstash
-#RUN /usr/share/logstash/bin/logstash-plugin install logstash-output-opensearch
+RUN LS_JAVA_OPTS="-Xms2g -Xmx2g" /usr/share/logstash/bin/logstash-plugin install logstash-output-opensearch
 # ABOVE FAILS WITH Error: Your application used more memory than the safety cap of 1G.
 # CAUSING THE WHOLE CONTAINER BUILD TO FAIL
 
@@ -160,3 +160,4 @@ COPY containers/justindb.query                   /var/lib/justin/logstash/justin
 COPY containers/02-justin-jobs.template          /etc/logstash/justin/templates
 COPY containers/justindb_query_OpenSearch.py     /usr/sbin/
 COPY containers/pipelines.yml                    /etc/logstash 
+

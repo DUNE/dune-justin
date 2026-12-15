@@ -1,5 +1,5 @@
 SELECT event_id,event_type_name,events.workflow_id,description,mql,principal_name,events.stage_id,
-           file_did,jobsub_id,site_name,rse_name,event_time
+           file_did,jobsub_id,site_name,rse_name,seconds,events.size_bytes,event_time
            FROM events
            LEFT JOIN files ON events.file_id=files.file_id
            LEFT JOIN jobs ON events.justin_job_id=jobs.justin_job_id
