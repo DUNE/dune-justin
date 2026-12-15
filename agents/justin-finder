@@ -1075,7 +1075,9 @@ def resetFilesForJob(justinJobID,
     try:
       query = ('SELECT file_id,allocations,max_allocations,file_did,file_state '
                'FROM files '
-               'WHERE (file_state="processing" OR file_state="outputting") '
+               'WHERE (file_state="processing" '
+               'OR file_state="outputting" '
+               'OR file_state="finishing") '
                'AND justin_job_id=%d '
                'ORDER BY file_id' % justinJobID)
 

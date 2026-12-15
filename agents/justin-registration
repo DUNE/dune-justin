@@ -221,11 +221,11 @@ def findFinishingJobs():
       break
 
   justin.logLine('Found %d output files to register in %d jobs' % 
-                 (numFiles, len(justinJobIDs))
+                 (numFiles, len(justinJobIDs)))
 
 # NEED TO HANDLE SITUATION WHERE JOB CREATES A LOT OF OUTPUTS AND FALLS
 # BELOW THE MIN AND MAX LIMITS IN ONE GO
-  if numFiles < minFilesPerBulk:
+  if numFiles < minFilesPerBulk or len(justinJobIDs) == 0:
     justin.logLine('Not enough jobs/files to process (%d)' % numFiles)
     return
 
@@ -235,7 +235,7 @@ def findFinishingJobs():
     justin.insertUpdate('UPDATE jobs SET '
        'registration_tries_left=registration_tries_left-1 '
        'WHERE registration_tries_left > 0 '
-       'AND justin_job_id IN (%s)' % ','.join(justinJobIDs)
+       'AND justin_job_id IN (%s)' % ','.join(justinJobIDs))
     
     justin.conn.commit()
   except Exception as e:
@@ -330,6 +330,14 @@ def findFinishingJobs():
     return
     
   justin.logLine('Logged into MetaCat and Rucio as %s' % quotaName)
+
+# REMOVE STARTS
+#  justin.logLine('TRASH METACAT AND RUCIO CREDS FOR TESTING')
+#  clientMetaCat   = None
+#  didClientRucio  = None
+#  repClientRucio  = None
+#  ruleClientRucio = None
+# REMOVE ENDS  
 
   justin.logLine('Creating %d numbered datasets' % len(datasetsDict))
 
