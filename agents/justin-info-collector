@@ -900,7 +900,7 @@ def updateStorages():
       
       if scheme not in ['root', 'roots', 'https', 'davs']:
         continue
-      
+
       try: 
         priority = protocolDict['domains']['lan']['write']
       except:
@@ -932,6 +932,8 @@ def updateStorages():
           bestWanWritePort     = protocolDict['port']
           bestWanWriteImpl     = protocolDict['impl']
           bestWanWritePrefix   = protocolDict['prefix']
+
+      logLine('End of protocol ' + scheme)
 
     rseCountry = ''
     rseRegion  = ''
