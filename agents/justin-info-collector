@@ -897,7 +897,7 @@ def updateStorages():
       except:
         pass
       else:
-        if (priority > 0) and \
+        if priority and \
            (bestLanWritePriority is None or 
             priority < bestLanWritePriority or
             (priority == bestLanWritePriority and scheme < bestLanWriteScheme)):
@@ -909,7 +909,7 @@ def updateStorages():
       except:
         pass
       else:
-        if (priority > 0) and \
+        if priority and \
            (bestWanWritePriority is None or 
             priority < bestWanWritePriority or           
             (priority == bestWanWritePriority and scheme < bestWanWriteScheme)):
